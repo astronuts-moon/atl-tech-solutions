@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATL Tech Solutions — Smart WhatsApp Reminders & AI Follow-Ups</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       ATL TECH SOLUTIONS — NEO-APPLE UI DESIGN TOKENS
+       Exact replica of Glassy Gradients & Organic 3D Clay Forms
+       ===================================================================== */
+    :root {
+      --canvas-bg: #E8EAF0;
+      --shell-bg: rgba(255, 255, 255, 0.84);
+      --shell-border: rgba(255, 255, 255, 0.92);
+      --shell-shadow:
+        0 38px 90px -20px rgba(31, 38, 68, 0.16),
+        0 12px 30px -10px rgba(31, 38, 68, 0.08),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      --card-white: rgba(255, 255, 255, 0.92);
+      --card-white-border: rgba(255, 255, 255, 0.96);
+      --card-shadow:
+        0 18px 38px -12px rgba(36, 44, 78, 0.10),
+        0 4px 12px -2px rgba(36, 44, 78, 0.05),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+      --text-main: #181C28;
+      --text-muted: #646D82;
+      --pill-bg: rgba(244, 246, 251, 0.95);
+      --border-subtle: rgba(24, 28, 40, 0.07);
+    }
+
+    /* Optional Frosted Midnight Slate Dark Mode (Never Pure Black #000000) */
+    html.dark {
+      --canvas-bg: #1E2230;
+      --shell-bg: rgba(34, 39, 56, 0.84);
+      --shell-border: rgba(255, 255, 255, 0.14);
+      --shell-shadow:
+        0 38px 90px -20px rgba(10, 14, 26, 0.55),
+        0 12px 30px -10px rgba(10, 14, 26, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      --card-white: rgba(44, 50, 72, 0.86);
+      --card-white-border: rgba(255, 255, 255, 0.12);
+      --card-shadow:
+        0 18px 38px -12px rgba(10, 14, 26, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      --text-main: #F4F6FB;
+      --text-muted: #A4AEC4;
+      --pill-bg: rgba(54, 61, 86, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas-bg);
+      color: var(--text-main);
+      transition: background-color 0.4s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+    }
+
+    .text-neo-main { color: var(--text-main); }
+    .text-neo-muted { color: var(--text-muted); }
+    .border-neo { border-color: var(--border-subtle); }
+
+    /* =====================================================================
+       ORGANIC 3D CLAY BLOBS & SPECULAR GLASS WATER DROPLETS (BACKGROUND)
+       ===================================================================== */
+    .clay-blob {
+      position: absolute;
+      pointer-events: none;
+      transition: transform 0.6s ease, opacity 0.4s ease;
+    }
+
+    .clay-cream {
+      background: radial-gradient(circle at 30% 28%, #FFFBF2 0%, #F3E5D0 58%, #E1CEB2 100%);
+      box-shadow:
+        24px 32px 60px rgba(145, 126, 98, 0.22),
+        inset -10px -14px 26px rgba(196, 174, 142, 0.45),
+        inset 10px 12px 24px rgba(255, 255, 255, 0.92);
+    }
+
+    .clay-peach {
+      background: radial-gradient(circle at 32% 28%, #FFE8C8 0%, #F8CE9B 58%, #E6B175 100%);
+      box-shadow:
+        20px 28px 54px rgba(186, 134, 76, 0.24),
+        inset -10px -12px 22px rgba(212, 152, 86, 0.42),
+        inset 8px 10px 20px rgba(255, 250, 240, 0.88);
+    }
+
+    .clay-sky {
+      background: radial-gradient(circle at 30% 25%, #E4F5FF 0%, #A6D8F5 58%, #7BBCE6 100%);
+      box-shadow:
+        22px 30px 56px rgba(84, 146, 194, 0.26),
+        inset -10px -14px 24px rgba(96, 164, 214, 0.45),
+        inset 10px 12px 22px rgba(255, 255, 255, 0.9);
+    }
+
+    html.dark .clay-cream,
+    html.dark .clay-peach,
+    html.dark .clay-sky {
+      opacity: 0.42;
+    }
+
+    /* Translucent 3D Water Droplets */
+    .water-droplet {
+      position: absolute;
+      border-radius: 54% 46% 48% 52% / 52% 54% 46% 48%;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.22) 45%, rgba(166, 216, 245, 0.26) 82%, rgba(255, 255, 255, 0.65) 100%);
+      box-shadow:
+        0 10px 20px rgba(36, 44, 78, 0.12),
+        inset 2px 3px 5px rgba(255, 255, 255, 0.95),
+        inset -2px -3px 6px rgba(120, 148, 190, 0.35);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .water-droplet::after {
+      content: '';
+      position: absolute;
+      top: 18%;
+      left: 22%;
+      width: 28%;
+      height: 22%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      transform: rotate(-25deg);
+    }
+
+    /* =====================================================================
+       ELEVATED FROSTED-GLASS MAIN SHELL
+       ===================================================================== */
+    .neo-apple-shell {
+      background: var(--shell-bg);
+      border: 1.5px solid var(--shell-border);
+      border-radius: 36px;
+      box-shadow: var(--shell-shadow);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* =====================================================================
+       SIGNATURE MULTI-COLOR GRADIENTS & SCULPTED BENTO CARDS
+       ===================================================================== */
+    /* Multi-color Hero CTA Button (#4FE3E8 -> #63A4FF -> #7C72FF) */
+    .btn-multicolor-pill {
+      background: linear-gradient(90deg, #4FE3E8 0%, #63A4FF 55%, #7C72FF 100%);
+      box-shadow:
+        0 12px 26px -6px rgba(99, 164, 255, 0.55),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .btn-multicolor-pill:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 32px -6px rgba(124, 114, 255, 0.62),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Row 1 Right Hero Gradient Showcase Card */
+    .hero-iridescent-card {
+      background: linear-gradient(135deg, #FBD38D 0%, #F48FB1 48%, #B794F4 78%, #63B3ED 100%);
+      border-radius: 26px;
+      box-shadow:
+        0 24px 48px -14px rgba(183, 148, 244, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+    }
+
+    /* Row 2 Left Iridescent Bento Card */
+    .bento-violet-aqua-gold {
+      background: linear-gradient(135deg, #7C72FF 0%, #56CCF2 58%, #F7DC88 100%);
+      border-radius: 24px;
+      box-shadow:
+        0 20px 40px -14px rgba(124, 114, 255, 0.42),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Sculpted White Glass Card with Subtle Curved Bottom Wave Shadow */
+    .sculpted-glass-card {
+      position: relative;
+      background: var(--card-white);
+      border: 1px solid var(--card-white-border);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .sculpted-glass-card:hover {
+      transform: translateY(-2px);
+    }
+    .sculpted-glass-card::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      right: -12px;
+      width: 68%;
+      height: 54px;
+      background: radial-gradient(ellipse at center, rgba(166, 182, 224, 0.18) 0%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Row 3 Center Vertical 3D Frosted Iridescent Capsule Pill */
+    .vertical-3d-capsule {
+      background: linear-gradient(180deg, #90CDF4 0%, #9F7AEA 52%, #B794F4 100%);
+      border-radius: 9999px;
+      box-shadow:
+        0 22px 42px -10px rgba(159, 122, 234, 0.50),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 10px rgba(92, 68, 178, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+    }
+
+    /* Row 4 Multi-Color Horizontal Progress Bar */
+    .multicolor-progress-track {
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 9999px;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .multicolor-progress-fill {
+      background: linear-gradient(90deg, #FBD38D 0%, #F48FB1 38%, #9F7AEA 72%, #4299E1 100%);
+      border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(159, 122, 234, 0.42);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Row 4 2x2 Glossy 3D Spherical Icon Badges */
+    .sphere-gold {
+      background: radial-gradient(circle at 30% 28%, #FFF1B8 0%, #F6C358 55%, #D99B26 100%);
+      box-shadow: 0 12px 24px -6px rgba(246, 195, 88, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+    .sphere-sky {
+      background: radial-gradient(circle at 30% 28%, #D6F3FF 0%, #5CC8F8 55%, #2B9ED8 100%);
+      box-shadow: 0 12px 24px -6px rgba(92, 200, 248, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+    .sphere-coral {
+      background: radial-gradient(circle at 30% 28%, #FFD6DC 0%, #F5828E 55%, #D95363 100%);
+      box-shadow: 0 12px 24px -6px rgba(245, 130, 142, 0.52), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+    .sphere-periwinkle {
+      background: radial-gradient(circle at 30% 28%, #D4DEFF 0%, #5B7CFA 55%, #3B5BDB 100%);
+      box-shadow: 0 12px 24px -6px rgba(91, 124, 250, 0.52), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Row 5 Pastel Iridescent Package Tiles */
+    .tile-starter {
+      background: linear-gradient(145deg, #8E78FF 0%, #68B5FF 100%);
+      box-shadow: 0 18px 34px -10px rgba(104, 181, 255, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+    }
+    .tile-growth {
+      background: linear-gradient(145deg, #7EE8FA 0%, #B8C6FF 52%, #EEC0C6 100%);
+      box-shadow: 0 18px 34px -10px rgba(184, 198, 255, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+    }
+    .tile-enterprise {
+      background: linear-gradient(145deg, #FAD961 0%, #F7A36C 52%, #F3A6C8 100%);
+      box-shadow: 0 18px 34px -10px rgba(247, 163, 108, 0.48), inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+    }
+
+    /* 3D Founder Cutout Relief Shadow */
+    .founder-cutout-3d {
+      filter:
+        drop-shadow(-10px 16px 22px rgba(28, 24, 56, 0.34))
+        drop-shadow(0 2px 4px rgba(255, 255, 255, 0.35));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-iridescent-card:hover .founder-cutout-3d {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    /* Frosted Pill Input & Sub-cards */
+    .neo-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen py-6 sm:py-12 px-3 sm:px-6 flex flex-col items-center justify-center selection:bg-[#63A4FF] selection:text-white">
+
+  <!-- ==================== ORGANIC 3D CLAY BLOBS & WATER DROPLETS ==================== -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <!-- Top-Left Large Warm Cream Clay Blob -->
+    <div class="clay-blob clay-cream w-[320px] sm:w-[440px] h-[300px] sm:h-[400px] -top-12 -left-16 sm:left-[6%]" style="border-radius: 58% 42% 48% 52% / 46% 58% 42% 54%;"></div>
+
+    <!-- Top-Right Cream & Warm Peach Overlapping Clay Blobs -->
+    <div class="clay-blob clay-cream w-[290px] sm:w-[390px] h-[270px] sm:h-[360px] -top-14 right-[4%] sm:right-[12%]" style="border-radius: 44% 56% 52% 48% / 54% 44% 56% 46%;"></div>
+    <div class="clay-blob clay-peach w-[210px] sm:w-[270px] h-[240px] sm:h-[310px] top-[15%] -right-12 sm:right-[7%]" style="border-radius: 62% 38% 44% 56% / 48% 60% 40% 52%;"></div>
+
+    <!-- Mid-Left Glossy Sky Blue Clay Blob -->
+    <div class="clay-blob clay-sky w-[220px] sm:w-[280px] h-[240px] sm:h-[300px] top-[42%] -left-12 sm:left-[7%]" style="border-radius: 48% 52% 42% 58% / 56% 44% 56% 44%;"></div>
+
+    <!-- Bottom-Left Warm Peach & Cream Clay Blobs -->
+    <div class="clay-blob clay-peach w-[210px] sm:w-[260px] h-[210px] sm:h-[260px] bottom-[16%] -left-10 sm:left-[8%]" style="border-radius: 52% 48% 58% 42% / 44% 56% 44% 56%;"></div>
+    <div class="clay-blob clay-cream w-[310px] sm:w-[420px] h-[290px] sm:h-[380px] bottom-[4%] right-[4%] sm:right-[9%]" style="border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;"></div>
+
+    <!-- Bottom-Right Glossy Sky Blue Clay Blob -->
+    <div class="clay-blob clay-sky w-[230px] sm:w-[300px] h-[210px] sm:h-[270px] -bottom-10 right-[6%] sm:right-[13%]" style="border-radius: 56% 44% 46% 54% / 48% 56% 44% 52%;"></div>
+
+    <!-- Specular Glass Water Droplets -->
+    <div class="water-droplet w-6 h-6 top-[16%] right-[6%]"></div>
+    <div class="water-droplet w-4 h-4 top-[28%] right-[9%]"></div>
+    <div class="water-droplet w-5 h-5 top-[34%] left-[5%]"></div>
+    <div class="water-droplet w-7 h-7 bottom-[32%] left-[4%]"></div>
+    <div class="water-droplet w-5 h-5 bottom-[12%] right-[18%]"></div>
+    <div class="water-droplet w-3.5 h-3.5 top-[58%] right-[5%]"></div>
+  </div>
+
+  <!-- ==================== CENTERED ELEVATED FROSTED-GLASS SHELL ==================== -->
+  <main class="relative z-10 w-full max-w-[1120px] neo-apple-shell px-5 sm:px-10 py-6 sm:py-9">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 sm:pb-8">
+      <!-- Left: ATL Tech Solutions + Iridescent 3D Prism Icon -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-xl flex items-center justify-center shadow-sm transition-transform group-hover:scale-105"
+              style="background: linear-gradient(135deg, #4FE3E8 0%, #63A4FF 52%, #9F7AEA 100%);">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 19 2 19"></polygon>
+            <line x1="12" y1="2" x2="12" y2="19"></line>
+          </svg>
+        </span>
+        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-neo-main">
+          ATL Tech Solutions
+        </span>
+      </a>
+
+      <!-- Right: Clean Links + Light/Dark Pill Toggle + Subtle Pill CTA -->
+      <div class="flex items-center gap-4 sm:gap-7">
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold">
+          <a href="#solutions" class="text-[#38BDF8] font-bold transition">Solutions</a>
+          <a href="#workflow" class="text-neo-muted hover:text-[#38BDF8] transition">Workflow</a>
+          <a href="#packages" class="text-neo-muted hover:text-[#38BDF8] transition">Packages</a>
+          <a href="#contact" class="text-neo-muted hover:text-[#38BDF8] transition">Contact</a>
+        </nav>
+
+        <!-- Compact Light / Dark Mode Pill Toggle -->
+        <button
+          type="button"
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light or Dark Mode"
+          class="neo-pill p-1 rounded-full flex items-center gap-1 shadow-xs cursor-pointer transition"
+        >
+          <span id="sun-pill" class="w-6 h-6 rounded-full flex items-center justify-center bg-[#FBD38D]/55 text-[#D97706] transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </span>
+          <span id="moon-pill" class="w-6 h-6 rounded-full flex items-center justify-center text-neo-muted transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Subtle Pill CTA Button -->
+        <a href="#contact" class="neo-pill px-4 py-1.5 rounded-full text-xs font-bold text-neo-main hover:border-[#63A4FF] transition shadow-xs">
+          Get Demo
+        </a>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         ROW 1: HERO SECTION (2 COLUMNS — LEFT COPY + RIGHT GRADIENT SHOWCASE)
+         =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center pb-7">
+      <!-- Left Column (5 Cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        <h1 class="font-display font-extrabold text-3xl sm:text-[40px] leading-[1.12] tracking-tight text-neo-main">
+          Automate WhatsApp Reminders &amp; AI Follow-Ups
+        </h1>
+        <p class="text-xs sm:text-[13.5px] leading-relaxed text-neo-muted max-w-md">
+          Smart automated customer follow-ups, installment due alerts, and instant AI replies built for Sri Lankan finance teams, pawn brokers, leasing firms, and local businesses.
+        </p>
+
+        <!-- Signature Multi-Color Horizontal Gradient Pill CTA Button -->
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="#contact" class="btn-multicolor-pill px-6 py-2.5 rounded-full text-white font-display font-bold text-xs sm:text-[13px] inline-flex items-center gap-2">
+            <span>Book Free Demo</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (7 Cols): Rounded Iridescent Gradient Showcase Card -->
+      <div class="lg:col-span-7">
+        <div class="hero-iridescent-card relative min-h-[340px] sm:h-[345px] p-5 sm:p-6 flex flex-col sm:flex-row items-stretch justify-between overflow-hidden">
+          <!-- Subtle Specular Gloss Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/30 pointer-events-none"></div>
+
+          <!-- Left Side Inside Gradient Hero Card: Compact Frosted-Glass WhatsApp AI Preview -->
+          <div class="relative z-20 w-full sm:w-[54%] flex flex-col justify-between">
+            <div class="bg-white/88 backdrop-blur-xl border border-white/95 rounded-2xl p-3.5 shadow-lg">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200/70">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-4 h-4 rounded-md bg-[#25D366] flex items-center justify-center text-white text-[9px] font-bold">W</span>
+                  <span class="text-[10.5px] font-bold text-[#181C28]">WhatsApp &bull; AI Bot</span>
+                </div>
+                <span class="text-[9.5px] font-semibold text-slate-400">NOW</span>
+              </div>
+
+              <!-- Dynamic AI Reminder & Reply Body -->
+              <div id="hero-bot-body" class="py-2.5">
+                <p class="font-display font-extrabold text-xs sm:text-[13px] text-[#181C28] leading-snug">
+                  Payment Due Reminder
+                </p>
+                <p class="text-[11px] font-medium text-[#3F465A] mt-0.5">
+                  LKR 12,500 due tomorrow (Ref #LN-408)
+                </p>
+                <p class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#10B981]/14 text-[9.5px] font-bold text-[#059669]">
+                  <span>&#10003;</span> Status: AI Auto-Replied
+                </p>
+              </div>
+
+              <!-- Clickable Interactive Reply Chips -->
+              <div class="pt-2 border-t border-slate-200/70 flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onclick="updateHeroBot('paid')"
+                  class="px-2.5 py-1 rounded-full bg-[#F3F5FA] hover:bg-[#10B981] hover:text-white text-[9.5px] font-bold text-[#181C28] transition cursor-pointer"
+                >
+                  Paid &#10003;
+                </button>
+                <button
+                  type="button"
+                  onclick="updateHeroBot('hours')"
+                  class="px-2.5 py-1 rounded-full bg-[#F3F5FA] hover:bg-[#63A4FF] hover:text-white text-[9.5px] font-bold text-[#181C28] transition cursor-pointer"
+                >
+                  Branch Hours?
+                </button>
+                <button
+                  type="button"
+                  onclick="updateHeroBot('tomorrow')"
+                  class="px-2.5 py-1 rounded-full bg-[#F3F5FA] hover:bg-[#7C72FF] hover:text-white text-[9.5px] font-bold text-[#181C28] transition cursor-pointer"
+                >
+                  Pay Tomorrow
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Glass Nameplate at Bottom-Left/Center of Portrait -->
+            <div class="mt-3 sm:mt-0 bg-white/88 backdrop-blur-xl border border-white/95 rounded-2xl px-3.5 py-2 shadow-md inline-flex items-center gap-2 self-start sm:self-end sm:mr-2">
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-display font-extrabold text-[11.5px] text-[#181C28]">Aravinth Thevalingam</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#38BDF8] text-white inline-flex items-center justify-center text-[8px] font-bold">&#10003;</span>
+                </div>
+                <p class="text-[9.5px] font-semibold text-[#646D82]">Founder &amp; Lead Engineer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side Inside Gradient Hero Card: Founder 3D Cutout Standing Flush at Bottom -->
+          <div class="relative sm:absolute sm:right-2 sm:bottom-0 w-[210px] sm:w-[245px] h-[270px] sm:h-[330px] mx-auto sm:mx-0 mt-4 sm:mt-0 z-10 flex items-end justify-center select-none pointer-events-none">
+            <!-- Developer-Configurable Founder Portrait (Set via FOUNDER_IMAGE_PATH in script) -->
+            <img
+              id="founderCutoutImg"
+              src="./founder.png"
+              alt="Aravinth Thevalingam - Founder"
+              style="height: 330px; object-fit: contain; object-position: bottom;"
+              onerror="this.classList.add('hidden'); document.getElementById('founderFallbackVector').classList.remove('hidden');"
+              class="founder-cutout-3d w-full h-full"
+            />
+
+            <!-- Crisp Executive Vector Silhouette Fallback (Shown automatically if ./founder.png is not yet added) -->
+            <div id="founderFallbackVector" class="hidden founder-cutout-3d w-full h-full flex items-end justify-center">
+              <svg viewBox="0 0 260 340" class="w-full h-full overflow-visible" aria-label="Aravinth Thevalingam Executive Silhouette">
+                <defs>
+                  <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#29344D" />
+                    <stop offset="55%" stop-color="#1A2236" />
+                    <stop offset="100%" stop-color="#111726" />
+                  </linearGradient>
+                  <linearGradient id="lapelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#33405E" />
+                    <stop offset="100%" stop-color="#182033" />
+                  </linearGradient>
+                  <linearGradient id="shirtWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F1F5F9" />
+                    <stop offset="50%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#E2E8F0" />
+                  </linearGradient>
+                  <linearGradient id="skinTone" x1="25%" y1="15%" x2="80%" y2="90%">
+                    <stop offset="0%" stop-color="#DDA278" />
+                    <stop offset="55%" stop-color="#C6865C" />
+                    <stop offset="100%" stop-color="#9E623E" />
+                  </linearGradient>
+                  <linearGradient id="hairDark" x1="20%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#262A36" />
+                    <stop offset="50%" stop-color="#141720" />
+                    <stop offset="100%" stop-color="#0B0D14" />
+                  </linearGradient>
+                </defs>
+                <!-- Neck -->
+                <path d="M111,116 L149,116 L153,154 L107,154 Z" fill="url(#skinTone)" />
+                <path d="M111,122 Q130,132 149,122 L149,132 Q130,141 111,132 Z" fill="rgba(68,36,18,0.25)" />
+                <!-- Dress Shirt -->
+                <path d="M98,144 L162,144 L175,340 L85,340 Z" fill="url(#shirtWhite)" />
+                <polygon points="107,132 130,154 114,168 97,146" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+                <polygon points="153,132 130,154 146,168 163,146" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+                <!-- Tailored Navy Blazer -->
+                <path d="M52,178 C55,154 78,144 103,140 L130,226 L157,140 C182,144 205,154 208,178 L224,340 L36,340 Z" fill="url(#suitGrad)" />
+                <polygon points="102,140 130,226 112,226 88,166 96,158 88,150" fill="url(#lapelGrad)" />
+                <polygon points="158,140 130,226 148,226 172,166 164,158 172,150" fill="url(#lapelGrad)" />
+                <circle cx="130" cy="242" r="4.5" fill="#0F172A" stroke="#475569" stroke-width="1" />
+                <circle cx="130" cy="286" r="4.5" fill="#0F172A" stroke="#475569" stroke-width="1" />
+                <!-- Head & Ears -->
+                <ellipse cx="92" cy="86" rx="6.5" ry="12" fill="url(#skinTone)" />
+                <ellipse cx="168" cy="86" rx="6.5" ry="12" fill="url(#skinTone)" />
+                <path d="M94,64 C94,40 166,40 166,64 L164,96 C162,116 146,127 130,127 C114,127 98,116 96,96 Z" fill="url(#skinTone)" />
+                <!-- Hair -->
+                <path d="M91,72 C88,42 104,22 132,20 C158,18 173,38 169,72 C166,56 158,47 131,47 C104,47 95,56 91,72 Z" fill="url(#hairDark)" />
+                <path d="M102,26 Q128,12 156,25 Q142,32 102,26 Z" fill="#2E3444" />
+                <!-- Facial Features -->
+                <path d="M104,72 Q114,68 123,72" fill="none" stroke="#181B24" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M137,72 Q146,68 156,72" fill="none" stroke="#181B24" stroke-width="3.2" stroke-linecap="round" />
+                <ellipse cx="114" cy="80" rx="4.2" ry="3" fill="#181B24" />
+                <ellipse cx="146" cy="80" rx="4.2" ry="3" fill="#181B24" />
+                <circle cx="115.2" cy="79" r="1.1" fill="#FFFFFF" />
+                <circle cx="147.2" cy="79" r="1.1" fill="#FFFFFF" />
+                <path d="M130,78 L127,95 L134,96" fill="none" stroke="#8C5230" stroke-width="2" stroke-linecap="round" />
+                <path d="M115,104 Q130,99 145,104 Q138,108 130,106 Q122,108 115,104 Z" fill="#1C202B" />
+                <path d="M119,107 Q130,113 141,107" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M123,115 Q130,122 137,115 L134,124 Q130,126 126,124 Z" fill="#1C202B" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROW 2: 2 ASYMMETRIC BENTO CARDS (42% LEFT IRIDESCENT + 58% RIGHT WHITE)
+         =================================================================== -->
+    <section id="solutions" class="flex flex-col md:flex-row gap-5 pb-6">
+      <!-- Left Card (42% Width): Rounded Iridescent Card -->
+      <div class="w-full md:w-[42%] bento-violet-aqua-gold p-6 text-white flex flex-col justify-between min-h-[185px]">
+        <div>
+          <h2 class="font-display font-extrabold text-lg sm:text-xl tracking-tight">Smart AI Bot</h2>
+          <p class="text-xs sm:text-[13px] text-white/90 leading-relaxed mt-1.5">
+            24/7 intelligent automated customer support, balance lookup, and payment follow-ups in English, Tamil &amp; Sinhala.
+          </p>
+        </div>
+
+        <!-- Glossy Glass Micro-UI Pills at Bottom -->
+        <div class="pt-4 flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-full bg-white/25 backdrop-blur-md border border-white/45 inline-flex items-center gap-2 text-[10.5px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <span>Auto-Reply Active</span>
+            <span class="opacity-80">&#9662;</span>
+          </div>
+          <button
+            type="button"
+            onclick="updateHeroBot('hours')"
+            class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/40 backdrop-blur-md border border-white/45 inline-flex items-center justify-center text-sm font-bold transition cursor-pointer"
+            title="Test AI Reply"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Card (58% Width): Sculpted White Glass Card -->
+      <div class="w-full md:w-[58%] sculpted-glass-card p-6 flex flex-col justify-between min-h-[185px]">
+        <div class="relative z-10">
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-neo-main tracking-tight">Daily Owner Reports</h2>
+          <p class="text-xs sm:text-[13px] text-neo-muted leading-relaxed mt-1.5 max-w-lg">
+            Detailed collection summaries, paid confirmations, and pending overdue alerts delivered straight to business owners on WhatsApp every evening.
+          </p>
+        </div>
+
+        <!-- Clean Mini Analytics Bar/List Icons -->
+        <div class="relative z-10 pt-4 flex items-center gap-2.5">
+          <div class="neo-pill px-3 py-1.5 rounded-xl inline-flex items-center gap-2.5 text-neo-muted">
+            <svg class="w-4 h-4 text-[#7C72FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span class="h-3.5 w-[1px] bg-slate-300/60"></span>
+            <svg class="w-4 h-4 text-[#56CCF2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <circle cx="3" cy="6" r="1"></circle>
+              <circle cx="3" cy="12" r="1"></circle>
+              <circle cx="3" cy="18" r="1"></circle>
+            </svg>
+            <span class="h-3.5 w-[1px] bg-slate-300/60"></span>
+            <svg class="w-4 h-4 text-[#F48FB1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+            </svg>
+          </div>
+          <span class="text-[11px] font-semibold text-neo-muted">6:00 PM Automated Digest</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROW 3: 3-COLUMN SCULPTED BENTO ROW + CENTER 3D VERTICAL CAPSULE PILL
+         =================================================================== -->
+    <section id="workflow" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pb-6">
+      <!-- Left Sculpted White Card (5 Cols): Auto Reminders -->
+      <div class="md:col-span-5 sculpted-glass-card p-6 min-h-[168px] flex flex-col justify-between">
+        <div class="relative z-10">
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-neo-main">Auto Reminders</h3>
+          <p class="text-xs text-neo-muted mt-1 leading-relaxed">
+            Sync automated payment schedules, pre-due alerts, and customer notifications from Excel or Google Sheets.
+          </p>
+        </div>
+        <div class="relative z-10 pt-4">
+          <button
+            type="button"
+            onclick="updateHeroBot('paid')"
+            class="btn-multicolor-pill px-4 py-1.5 rounded-full text-white font-display font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Trigger Schedule</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Centerpiece (2 Cols): Vertical 3D Frosted Iridescent Capsule Pill -->
+      <div class="md:col-span-2 flex justify-center py-2">
+        <div class="vertical-3d-capsule w-[78px] h-[156px] p-2.5 flex flex-col items-center justify-between">
+          <!-- Interactive 3D Glass Toggle Switch 1 -->
+          <button
+            type="button"
+            id="capsuleSwitch1"
+            onclick="toggleCapsuleSwitch(1)"
+            aria-label="Toggle Pre-Due Reminders"
+            class="w-full h-[60px] rounded-full bg-white/30 backdrop-blur-md border border-white/60 p-1.5 flex items-center justify-end shadow-inner transition cursor-pointer"
+          >
+            <span id="capsuleKnob1" class="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-[#7C72FF] transition-transform duration-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Interactive 3D Glass Toggle Switch 2 -->
+          <button
+            type="button"
+            id="capsuleSwitch2"
+            onclick="toggleCapsuleSwitch(2)"
+            aria-label="Toggle AI Staff Escalation"
+            class="w-full h-[60px] rounded-full bg-white/30 backdrop-blur-md border border-white/60 p-1.5 flex items-center justify-start shadow-inner transition cursor-pointer"
+          >
+            <span id="capsuleKnob2" class="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-[#56CCF2] transition-transform duration-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sculpted White Card (5 Cols): Smart Escalation -->
+      <div class="md:col-span-5 sculpted-glass-card p-6 min-h-[168px] flex flex-col justify-between">
+        <div class="relative z-10">
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-neo-main">Smart Escalation</h3>
+          <p class="text-xs text-neo-muted mt-1 leading-relaxed">
+            Real-time customer dispute detection and instant staff handoff triggers when human attention is needed.
+          </p>
+        </div>
+        <div class="relative z-10 pt-4">
+          <button
+            type="button"
+            onclick="updateHeroBot('tomorrow')"
+            class="px-4 py-1.5 rounded-full text-white font-display font-bold text-[11px] inline-flex items-center gap-1.5 shadow-md transition hover:-translate-y-0.5 cursor-pointer"
+            style="background: linear-gradient(90deg, #56CCF2 0%, #9F7AEA 100%);"
+          >
+            <span>Test Escalation</span>
+            <span>&#8599;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROW 4: MULTI-COLOR PROGRESS BAR + START TODAY + 2x2 GLOSSY 3D SPHERES
+         =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-7">
+      <!-- Left Wide White Card (6 Cols): Collection Speed & Recovery Rate -->
+      <div class="lg:col-span-6 sculpted-glass-card p-6 flex flex-col justify-between">
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-neo-main">Collection Speed &amp; Recovery Rate</h3>
+            <p id="metricSubtitle" class="text-xs text-neo-muted mt-0.5">
+              Track on-time installment settlements &amp; automated response velocity.
+            </p>
+          </div>
+          <!-- Interactive Metric Selector Tabs -->
+          <div class="neo-pill p-1 rounded-full inline-flex items-center gap-1 text-[10px] font-bold">
+            <button
+              type="button"
+              id="tabRecovery"
+              onclick="switchMetricTab('recovery')"
+              class="px-2.5 py-1 rounded-full bg-white text-[#181C28] shadow-xs transition cursor-pointer"
+            >
+              94% Recovery
+            </button>
+            <button
+              type="button"
+              id="tabSpeed"
+              onclick="switchMetricTab('speed')"
+              class="px-2.5 py-1 rounded-full text-neo-muted hover:text-neo-main transition cursor-pointer"
+            >
+              3.2x Faster
+            </button>
+          </div>
+        </div>
+
+        <!-- Full-Width Multi-Color Horizontal Gradient Progress Bar -->
+        <div class="relative z-10 mt-5">
+          <div class="multicolor-progress-track w-full h-3.5 p-0.5">
+            <div id="multicolorProgressBar" class="multicolor-progress-fill h-full" style="width: 88%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-semibold text-neo-muted mt-1.5">
+            <span>Automated Outreach</span>
+            <span id="metricPercentLabel" class="font-bold text-neo-main">88% Completed Before Due Date</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Compact Column (3 Cols): Start Today Mini CTA Block -->
+      <div class="lg:col-span-3 sculpted-glass-card p-5 flex flex-col justify-between h-full">
+        <div class="relative z-10">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7C72FF]">Quick Launch</span>
+          <h4 class="font-display font-extrabold text-base text-neo-main mt-0.5">Start Today</h4>
+          <p class="text-[11.5px] text-neo-muted mt-1 leading-relaxed">
+            Go live with your custom WhatsApp AI reminder workflow in 48 hours.
+          </p>
+        </div>
+        <div class="relative z-10 pt-3">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-1.5 font-display font-extrabold text-xs bg-clip-text text-transparent"
+            style="background-image: linear-gradient(90deg, #38BDF8 0%, #7C72FF 55%, #F48FB1 100%);"
+          >
+            <span>Book Setup Call</span>
+            <span class="text-[#7C72FF]">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 2x2 Grid (3 Cols): 4 Glossy 3D Spherical Icon Badges -->
+      <div class="lg:col-span-3 flex items-center justify-center">
+        <div class="grid grid-cols-2 gap-3.5">
+          <!-- Top-Left: Warm Gold Sphere (#F6C358) -->
+          <div class="sphere-gold w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-extrabold text-lg select-none" title="Payment Collections">
+            $
+          </div>
+          <!-- Top-Right: Sky Blue Sphere (#5CC8F8) -->
+          <div class="sphere-sky w-14 h-14 rounded-full flex items-center justify-center text-white select-none" title="WhatsApp AI Chat">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <!-- Bottom-Left: Coral Pink Sphere (#F5828E) -->
+          <div class="sphere-coral w-14 h-14 rounded-full flex items-center justify-center text-white select-none" title="Due Date Alerts">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <!-- Bottom-Right: Royal Periwinkle Sphere (#5B7CFA) -->
+          <div class="sphere-periwinkle w-14 h-14 rounded-full flex items-center justify-center text-white select-none" title="Recovery Analytics">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROW 5: BOTTOM ROW — LEFT TEXT + RIGHT 3 PASTEL IRIDESCENT PACKAGE TILES
+         =================================================================== -->
+    <section id="packages" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-7">
+      <!-- Left Column (4 Cols): Featured Solutions Heading & Copy -->
+      <div class="lg:col-span-4 space-y-2.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#63A4FF]">Flexible Plans</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-[26px] leading-tight text-neo-main">
+          Featured Solutions
+        </h2>
+        <p class="text-xs sm:text-[13px] text-neo-muted leading-relaxed">
+          Choose between our Starter, Growth, and Custom Enterprise automation packages designed to scale effortlessly with your customer volume.
+        </p>
+      </div>
+
+      <!-- Right Column (8 Cols): 3 Side-by-Side Rounded Pastel Gradient Tiles -->
+      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Tile 1: Starter (Violet-to-Sky-Blue) -->
+        <div
+          onclick="selectPackage('Starter — LKR 7,900/mo')"
+          class="tile-starter rounded-[24px] p-5 text-white flex flex-col justify-between min-h-[210px] cursor-pointer transition-transform hover:-translate-y-1"
+        >
+          <div>
+            <div class="w-8 h-8 rounded-xl bg-white/25 backdrop-blur-md border border-white/45 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-base">Starter</h3>
+            <p class="text-[11px] font-bold text-white/90 mt-0.5">LKR 7,900 / mo</p>
+            <ul class="mt-3 space-y-1 text-[11px] text-white/95 font-medium">
+              <li>&bull; Automated due reminders</li>
+              <li>&bull; Google Sheet / CSV sync</li>
+              <li>&bull; Basic auto-reply routing</li>
+            </ul>
+          </div>
+          <span class="mt-4 inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wide bg-white/25 px-3 py-1 rounded-full self-start">
+            Select Starter &rarr;
+          </span>
+        </div>
+
+        <!-- Tile 2: Growth (Aqua-Mint-to-Soft-Pink) -->
+        <div
+          onclick="selectPackage('Growth — LKR 14,900/mo')"
+          class="tile-growth rounded-[24px] p-5 text-[#181C28] flex flex-col justify-between min-h-[210px] cursor-pointer transition-transform hover:-translate-y-1"
+        >
+          <div>
+            <div class="w-8 h-8 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4 text-[#181C28]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-base">Growth</h3>
+            <p class="text-[11px] font-bold text-[#181C28]/80 mt-0.5">LKR 14,900 / mo</p>
+            <ul class="mt-3 space-y-1 text-[11px] text-[#181C28]/90 font-semibold">
+              <li>&bull; 24/7 AI FAQ &amp; chat bot</li>
+              <li>&bull; Smart staff escalation</li>
+              <li>&bull; Daily owner summary</li>
+            </ul>
+          </div>
+          <span class="mt-4 inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wide bg-white/75 px-3 py-1 rounded-full self-start">
+            Select Growth &rarr;
+          </span>
+        </div>
+
+        <!-- Tile 3: Enterprise (Warm-Peach-Gold-to-Lilac) -->
+        <div
+          onclick="selectPackage('Enterprise — Custom API & Recovery CRM')"
+          class="tile-enterprise rounded-[24px] p-5 text-[#181C28] flex flex-col justify-between min-h-[210px] cursor-pointer transition-transform hover:-translate-y-1"
+        >
+          <div>
+            <div class="w-8 h-8 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 flex items-center justify-center mb-3">
+              <svg class="w-4 h-4 text-[#181C28]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-base">Enterprise</h3>
+            <p class="text-[11px] font-bold text-[#181C28]/80 mt-0.5">Custom API &amp; CRM</p>
+            <ul class="mt-3 space-y-1 text-[11px] text-[#181C28]/90 font-semibold">
+              <li>&bull; Custom ERP / Loan API</li>
+              <li>&bull; Multi-branch recovery</li>
+              <li>&bull; Dedicated SLA support</li>
+            </ul>
+          </div>
+          <span class="mt-4 inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wide bg-white/75 px-3 py-1 rounded-full self-start">
+            Custom Quote &rarr;
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COMPACT INTERACTIVE DEMO BOOKING & DIRECT WHATSAPP CONTACT BAR
+         =================================================================== -->
+    <section id="contact" class="pt-2">
+      <div class="sculpted-glass-card p-5 sm:p-6">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-neo">
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-neo-main">
+              Book a Free 15-Minute Live WhatsApp AI Demo
+            </h3>
+            <p class="text-xs text-neo-muted">
+              Trincomalee, Sri Lanka &bull; Direct WhatsApp: <strong class="text-neo-main">+94 76 891 6353</strong> &bull; Thevalingamaravinth84@gmail.com
+            </p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full neo-pill text-[10px] font-bold text-[#63A4FF]">
+            48-Hour Turnaround
+          </span>
+        </div>
+
+        <form id="demoBookingForm" class="relative z-10 mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] font-bold text-neo-muted mb-1">Your Name *</label>
+            <input
+              type="text"
+              id="inputName"
+              required
+              placeholder="e.g., Kasun Perera"
+              class="w-full px-3.5 py-2 rounded-xl neo-pill text-xs focus:outline-none focus:ring-2 focus:ring-[#63A4FF]"
+            />
+          </div>
+
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] font-bold text-neo-muted mb-1">Business Name *</label>
+            <input
+              type="text"
+              id="inputBusiness"
+              required
+              placeholder="e.g., Eastern Finance"
+              class="w-full px-3.5 py-2 rounded-xl neo-pill text-xs focus:outline-none focus:ring-2 focus:ring-[#63A4FF]"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-bold text-neo-muted mb-1">WhatsApp Number *</label>
+            <input
+              type="tel"
+              id="inputWhatsapp"
+              required
+              placeholder="+94 77 123 4567"
+              class="w-full px-3.5 py-2 rounded-xl neo-pill text-xs focus:outline-none focus:ring-2 focus:ring-[#63A4FF]"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-bold text-neo-muted mb-1">Package</label>
+            <select
+              id="inputPackage"
+              class="w-full px-3 py-2 rounded-xl neo-pill text-xs focus:outline-none focus:ring-2 focus:ring-[#63A4FF]"
+            >
+              <option value="Growth — LKR 14,900/mo">Growth</option>
+              <option value="Starter — LKR 7,900/mo">Starter</option>
+              <option value="Enterprise — Custom API & Recovery CRM">Enterprise</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button
+              type="submit"
+              class="btn-multicolor-pill w-full py-2 px-3 rounded-xl text-white font-display font-bold text-xs cursor-pointer"
+            >
+              Launch WhatsApp
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Message Banner -->
+        <div id="demoConfirmationBanner" class="hidden relative z-10 mt-3.5 p-3 rounded-xl bg-[#10B981]/14 border border-[#10B981]/30 text-xs font-semibold text-neo-main flex items-center justify-between animate-pop">
+          <span id="demoConfirmationText">Demo request prepared!</span>
+          <button
+            type="button"
+            onclick="document.getElementById('demoConfirmationBanner').classList.add('hidden')"
+            class="font-bold text-sm leading-none cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN FOOTER -->
+    <footer class="mt-6 pt-4 border-t border-neo flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neo-muted">
+      <span class="font-semibold text-neo-main">ATL Tech Solutions &mdash; Smart WhatsApp Reminders &amp; AI Follow-Ups</span>
+      <span>&copy; 2026 ATL Tech Solutions &bull; Aravinth Thevalingam</span>
+    </footer>
+
+  </main>
+
+  <!-- ==================== DEVELOPER CONFIGURATION & INTERACTIVITY ==================== -->
+  <script>
+    // =========================================================================
+    // [DEVELOPER CONFIG] SET YOUR TRANSPARENT FOUNDER PORTRAIT PATH HERE
+    // Place your background-removed 'founder.png' in the same folder as this
+    // HTML file (or update this constant to your image path / URL).
+    // =========================================================================
+    const FOUNDER_IMAGE_PATH = "./Founder.png";
+    const ATL_WHATSAPP_NUMBER = "94768916353"; // Replace with your business WhatsApp number
+
+    // Apply configured founder image path on load
+    window.addEventListener("DOMContentLoaded", () => {
+      const founderImg = document.getElementById("founderCutoutImg");
+      if (founderImg && FOUNDER_IMAGE_PATH) {
+        founderImg.src = FOUNDER_IMAGE_PATH;
+      }
+    });
+
+    // 1. Light / Frosted Midnight Slate Dark Mode Toggle (Never Pure Black)
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      const sunPill = document.getElementById("sun-pill");
+      const moonPill = document.getElementById("moon-pill");
+
+      if (isDark) {
+        sunPill.classList.remove("bg-[#FBD38D]/55", "text-[#D97706]");
+        sunPill.classList.add("text-neo-muted");
+        moonPill.classList.add("bg-[#7C72FF]/35", "text-white");
+      } else {
+        sunPill.classList.add("bg-[#FBD38D]/55", "text-[#D97706]");
+        sunPill.classList.remove("text-neo-muted");
+        moonPill.classList.remove("bg-[#7C72FF]/35", "text-white");
+      }
+    }
+
+    // 2. Interactive WhatsApp AI Bot Preview inside Hero Gradient Card
+    function updateHeroBot(scenario) {
+      const body = document.getElementById("hero-bot-body");
+      if (!body) return;
+
+      if (scenario === "paid") {
+        body.innerHTML = `
+          <p class="font-display font-extrabold text-xs sm:text-[13px] text-[#181C28] leading-snug">
+            Customer: "Paid &#10003; (Ref #LN-408)"
+          </p>
+          <p class="text-[11px] font-medium text-[#3F465A] mt-0.5">
+            AI Reply: Receipt verified! Thank you, Kasun.
+          </p>
+          <p class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#10B981]/14 text-[9.5px] font-bold text-[#059669]">
+            <span>&#10003;</span> Status: Marked Paid &amp; Logged
+          </p>
+        `;
+      } else if (scenario === "hours") {
+        body.innerHTML = `
+          <p class="font-display font-extrabold text-xs sm:text-[13px] text-[#181C28] leading-snug">
+            Customer: "What are your branch hours?"
+          </p>
+          <p class="text-[11px] font-medium text-[#3F465A] mt-0.5">
+            AI Reply: Open Mon–Sat, 8:30 AM to 5:00 PM.
+          </p>
+          <p class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#63A4FF]/18 text-[9.5px] font-bold text-[#2563EB]">
+            <span>&#9889;</span> Status: Instant AI FAQ Reply
+          </p>
+        `;
+      } else if (scenario === "tomorrow") {
+        body.innerHTML = `
+          <p class="font-display font-extrabold text-xs sm:text-[13px] text-[#181C28] leading-snug">
+            Customer: "Can I pay tomorrow evening?"
+          </p>
+          <p class="text-[11px] font-medium text-[#3F465A] mt-0.5">
+            AI Reply: Promise-to-pay noted &amp; team alerted.
+          </p>
+          <p class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#7C72FF]/16 text-[9.5px] font-bold text-[#5B4CE6]">
+            <span>&#10003;</span> Status: Escalated to Recovery
+          </p>
+        `;
+      }
+
+      body.classList.remove("animate-pop");
+      void body.offsetWidth;
+      body.classList.add("animate-pop");
+    }
+
+    // 3. Row 3 Center Vertical 3D Capsule Toggle Switches
+    const switchState = { 1: true, 2: false };
+    function toggleCapsuleSwitch(num) {
+      switchState[num] = !switchState[num];
+      const btn = document.getElementById(`capsuleSwitch${num}`);
+      if (!btn) return;
+      if (switchState[num]) {
+        btn.classList.remove("justify-start");
+        btn.classList.add("justify-end");
+      } else {
+        btn.classList.remove("justify-end");
+        btn.classList.add("justify-start");
+      }
+    }
+
+    // 4. Row 4 Metric Selector Tabs & Multi-Color Progress Bar
+    function switchMetricTab(tab) {
+      const bar = document.getElementById("multicolorProgressBar");
+      const label = document.getElementById("metricPercentLabel");
+      const tabRec = document.getElementById("tabRecovery");
+      const tabSpd = document.getElementById("tabSpeed");
+
+      if (tab === "recovery") {
+        bar.style.width = "88%";
+        label.textContent = "88% Completed Before Due Date";
+        tabRec.className = "px-2.5 py-1 rounded-full bg-white text-[#181C28] shadow-xs transition cursor-pointer";
+        tabSpd.className = "px-2.5 py-1 rounded-full text-neo-muted hover:text-neo-main transition cursor-pointer";
+      } else {
+        bar.style.width = "96%";
+        label.textContent = "3.2x Faster Customer Replies (< 4 sec)";
+        tabSpd.className = "px-2.5 py-1 rounded-full bg-white text-[#181C28] shadow-xs transition cursor-pointer";
+        tabRec.className = "px-2.5 py-1 rounded-full text-neo-muted hover:text-neo-main transition cursor-pointer";
+      }
+    }
+
+    // 5. Row 5 Package Selection & Demo Booking Form
+    function selectPackage(planName) {
+      const select = document.getElementById("inputPackage");
+      if (select) select.value = planName;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("demoBookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("inputName").value.trim();
+      const business = document.getElementById("inputBusiness").value.trim();
+      const whatsapp = document.getElementById("inputWhatsapp").value.trim();
+      const pkg = document.getElementById("inputPackage").value;
+
+      const banner = document.getElementById("demoConfirmationBanner");
+      const text = document.getElementById("demoConfirmationText");
+      text.textContent = `Thank you ${name} (${business})! Opening WhatsApp to confirm your ${pkg} demo for ${whatsapp}.`;
+      banner.classList.remove("hidden");
+
+      const message = encodeURIComponent(
+        `Hi ATL Tech Solutions! I'm ${name} from ${business}. I'd like to book a free 15-min demo for the ${pkg} package.`
+      );
+      window.open(`https://wa.me/${ATL_WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
